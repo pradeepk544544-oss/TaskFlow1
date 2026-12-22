@@ -1,0 +1,636 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: "Outfit", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 55px 20px;
+    color: var(--text);
+    background: var(--bg);
+    font-family: "Outfit", sans-serif;
+    overflow-x: hidden;
+    transition: background .4s, color .4s;
+}
+
+/* THEMES */
+
+body[data-theme="midnight"] {
+    --bg: #11131a;
+    --surface: #1c1f2a;
+    --surface-hover: #252938;
+    --text: #f5f5fa;
+    --muted: #85899a;
+    --accent: #9b8cff;
+    --border: #303443;
+}
+
+body[data-theme="black"] {
+    --bg: #080808;
+    --surface: #171717;
+    --surface-hover: #252525;
+    --text: #fff;
+    --muted: #999;
+    --accent: #fff;
+    --border: #333;
+}
+
+body[data-theme="forest"] {
+    --bg: #101a16;
+    --surface: #1b2b23;
+    --surface-hover: #263b30;
+    --text: #e9fff0;
+    --muted: #91aa98;
+    --accent: #65e69b;
+    --border: #31513e;
+}
+
+body[data-theme="lavender"] {
+    --bg: #171323;
+    --surface: #251d35;
+    --surface-hover: #342744;
+    --text: #fff4ff;
+    --muted: #b7a4c9;
+    --accent: #d59aff;
+    --border: #493456;
+}
+
+body[data-theme="ocean"] {
+    --bg: #0c1924;
+    --surface: #142a3a;
+    --surface-hover: #1e3b50;
+    --text: #effaff;
+    --muted: #91b1c4;
+    --accent: #53d8ff;
+    --border: #28516a;
+}
+
+body[data-theme="light"] {
+    --bg: #f1f2f7;
+    --surface: #fff;
+    --surface-hover: #f0f0f5;
+    --text: #20202a;
+    --muted: #858593;
+    --accent: #6555dc;
+    --border: #e2e2eb;
+}
+
+/* ANIME THEME */
+
+body[data-theme="anime"] {
+    --bg: #39264d;
+    --surface: rgba(52, 34, 65, .86);
+    --surface-hover: rgba(76, 45, 83, .94);
+    --text: #fff8fc;
+    --muted: #e6c5d8;
+    --accent: #ffabc9;
+    --border: rgba(255, 205, 224, .4);
+
+    background-image:
+        linear-gradient(
+            rgba(38, 20, 48, .15),
+            rgba(38, 20, 48, .38)
+        ),
+        url("anime-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+/* APP */
+
+.app {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    margin: auto;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+body[data-theme="anime"] .logo {
+    font-weight: 900;
+    text-shadow: 2px 3px 0 rgba(112, 49, 83, .8);
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font: inherit;
+    transition: .25s ease;
+}
+
+#theme-btn,
+#add-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    font-size: 24px;
+}
+
+#theme-btn {
+    background: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--border);
+}
+
+#add-btn {
+    background: var(--accent);
+    color: #211326;
+    font-size: 29px;
+}
+
+#theme-btn:hover,
+#add-btn:hover {
+    transform: rotate(8deg) scale(1.1);
+}
+
+body[data-theme="anime"] #add-btn {
+    color: #69364f;
+    background: #ffc0d5;
+    box-shadow: 0 4px 0 #a75d7b;
+}
+
+body[data-theme="anime"] #theme-btn {
+    color: #ffe0eb;
+    background: rgba(65, 37, 76, .85);
+    border-color: #e9a3c1;
+}
+
+/* TASK CARDS */
+
+#task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.task-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    animation: taskEnter .4s ease;
+    transition: background .25s, border-color .25s;
+}
+
+.task-item:hover {
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+}
+
+body[data-theme="anime"] .task-item {
+    border-left: 4px solid #f5a2c1;
+    box-shadow: 0 5px 18px rgba(42, 18, 48, .25);
+    backdrop-filter: blur(12px);
+}
+
+body[data-theme="anime"] .task-item:hover {
+    border-left-color: #ffd0df;
+    box-shadow: 0 9px 25px rgba(42, 18, 48, .35);
+}
+
+.task-checkbox {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    border: 2px solid var(--muted);
+    border-radius: 7px;
+    background: transparent;
+    color: #211326;
+    font-size: 14px;
+    font-weight: bold;
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+.task-text {
+    flex: 1;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.task-item.completed .task-checkbox {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.task-item.completed .task-text {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.delete-btn {
+    background: transparent;
+    color: var(--muted);
+    font-size: 21px;
+    padding: 4px 7px;
+    position: relative;
+    z-index: 3;
+}
+
+.delete-btn:hover {
+    color: #ff647c;
+    transform: scale(1.2);
+}
+
+/* ADD ANIMATION */
+
+@keyframes taskEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* DELETE ANIMATION */
+
+.task-item.deleting {
+    animation: taskDelete .3s ease forwards;
+}
+
+@keyframes taskDelete {
+    to {
+        opacity: 0;
+        transform: translateX(45px) scale(.9);
+        filter: blur(4px);
+    }
+}
+
+/* COMPLETION ANIMATION */
+
+.task-item.animating {
+    animation: taskImpact 1.5s ease forwards;
+    border-color: var(--accent);
+    z-index: 2;
+}
+
+.task-item.animating .task-checkbox {
+    animation: checkPop .6s ease;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+@keyframes taskImpact {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.06); }
+    30% { transform: scale(.97); }
+    50% { transform: scale(1.03); }
+    70% { transform: scale(.99); }
+    100% { transform: scale(1); }
+}
+
+@keyframes checkPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.5) rotate(15deg); }
+    70% { transform: scale(.8); }
+    100% { transform: scale(1); }
+}
+
+/* SAKURA FLOWER RUSH */
+
+.sakura-burst {
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.burst-petal {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 13px;
+    height: 19px;
+
+    border-radius: 80% 10% 80% 10%;
+
+    background: linear-gradient(
+        135deg,
+        #fff8fc,
+        #ffb4d0,
+        #ed6b9d
+    );
+
+    box-shadow:
+        0 0 7px rgba(255, 190, 218, .8),
+        0 2px 8px rgba(255, 120, 174, .5);
+
+    animation: sakuraExplosion 1.4s cubic-bezier(.15, .65, .3, 1)
+        forwards;
+
+    animation-delay: var(--delay);
+}
+
+.burst-petal:nth-child(3n) {
+    background: linear-gradient(
+        135deg,
+        #fff,
+        #ffd1e3
+    );
+
+    width: 10px;
+    height: 15px;
+}
+
+.burst-petal:nth-child(3n + 1) {
+    width: 16px;
+    height: 12px;
+}
+
+@keyframes sakuraExplosion {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.1) rotate(0deg);
+    }
+
+    12% {
+        opacity: 1;
+        transform:
+            translate(
+                calc(var(--x) * .2),
+                calc(var(--y) * .2)
+            )
+            scale(1.5)
+            rotate(100deg);
+    }
+
+    65% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--x), var(--y))
+            scale(.7)
+            rotate(var(--rotation));
+    }
+}
+
+/* ANIME IMPACT */
+
+body[data-theme="anime"] .task-item.animating {
+    animation: animeImpact 1.5s ease forwards;
+    border-color: #ffc0d5;
+
+    box-shadow:
+        0 0 25px rgba(255, 171, 201, .65),
+        0 0 55px rgba(233, 165, 255, .3);
+}
+
+body[data-theme="anime"] .task-item.animating::before {
+    content: "";
+    position: absolute;
+
+    left: -20%;
+    top: 50%;
+
+    width: 140%;
+    height: 5px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #fff,
+        #ffabc9,
+        #e9a5ff,
+        transparent
+    );
+
+    box-shadow:
+        0 0 12px #ffabc9,
+        0 0 25px #e9a5ff;
+
+    transform: rotate(-8deg) scaleX(0);
+    transform-origin: left;
+
+    animation: slash .5s ease .1s forwards;
+    pointer-events: none;
+    z-index: 4;
+}
+
+body[data-theme="anime"] .task-item.animating::after {
+    content: "完了!";
+
+    position: absolute;
+    right: 15px;
+    top: -30px;
+
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 23px;
+    font-weight: 900;
+
+    color: #ffc0d5;
+    text-shadow:
+        2px 2px #7b3157,
+        0 0 12px #ffabc9;
+
+    transform: rotate(-12deg);
+
+    animation: animeStamp .65s ease .25s forwards;
+
+    pointer-events: none;
+    z-index: 6;
+}
+
+@keyframes animeImpact {
+    0% { transform: translateX(0) scale(1); }
+    15% { transform: translateX(-5px) scale(1.04); }
+    30% { transform: translateX(5px) scale(1.02); }
+    45% { transform: translateX(-3px) scale(.99); }
+    65% { transform: translateX(2px) scale(1.02); }
+    100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes slash {
+    to {
+        transform: rotate(-8deg) scaleX(1);
+    }
+}
+
+@keyframes animeStamp {
+    0% {
+        opacity: 0;
+        top: -30px;
+        transform: rotate(-12deg) scale(1.7);
+    }
+
+    70% {
+        opacity: 1;
+        top: 12px;
+        transform: rotate(-12deg) scale(.9);
+    }
+
+    100% {
+        opacity: 1;
+        top: 10px;
+        transform: rotate(-12deg) scale(1);
+    }
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .65);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+    animation: taskEnter .3s ease;
+    backdrop-filter: blur(15px);
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+.modal-content h2 span {
+    color: var(--accent);
+}
+
+#task-input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+#task-input:focus {
+    border-color: var(--accent);
+}
+
+body[data-theme="anime"] #task-input {
+    background: rgba(43, 27, 54, .9);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.modal-actions button {
+    padding: 11px 17px;
+    border-radius: 10px;
+}
+
+#cancel-btn {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+#save-btn {
+    background: var(--accent);
+    color: #211326;
+}
+
+body[data-theme="anime"] #save-btn {
+    background: #ffc0d5;
+    color: #69364f;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    body {
+        padding: 30px 16px;
+        background-attachment: scroll;
+    }
+
+    .top-bar {
+        margin-bottom: 35px;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+
+    body[data-theme="anime"] {
+        background-position: center;
+    }
+
+    .burst-petal {
+        width: 10px;
+        height: 15px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

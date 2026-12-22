@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="midnight">
+
+    <main class="app">
+
+        <header class="top-bar">
+            <h1 class="logo">tasks<span>.</span></h1>
+
+            <div class="header-actions">
+                <button id="theme-btn" title="Change theme">✧</button>
+                <button id="add-btn" title="Add task">+</button>
+            </div>
+        </header>
+
+        <section id="task-list"></section>
+
+    </main>
+
+    <div class="modal hidden" id="modal">
+        <div class="modal-content">
+
+            <h2>New task <span>✿</span></h2>
+
+            <input
+                type="text"
+                id="task-input"
+                placeholder="Write your next mission..."
+                maxlength="120"
+            >
+
+            <div class="modal-actions">
+                <button id="cancel-btn">Cancel</button>
+                <button id="save-btn">Add task</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
